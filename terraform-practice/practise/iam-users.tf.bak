@@ -1,0 +1,19 @@
+provider "aws" {
+  region = "us-east-1"
+}
+
+variable "iam_users" {
+  description = "List of IAM users to create"
+  type        = list(string)
+  default     = ["user1", "user2", "user3"]
+}
+
+resource "aws_iam_user" "iam" {
+  name = var.iam_users[count.index]
+  count = 3
+  path = "/"
+}
+
+output "iam_user_names" {
+  value = zipmap(aws_iam_user.iam[*].name, aws_iam_user.iam[*].arn)
+}

@@ -3,6 +3,9 @@
 *.tfstate
 *.tfstate.*
 *.tfvars
+*.log
+*.plan
+*.dot
 terraform.tfvars
 *.tfstate.backup
 *.terraform.lock.hcl
