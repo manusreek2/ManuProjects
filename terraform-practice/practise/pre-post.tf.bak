@@ -1,0 +1,29 @@
+provider "aws" {
+  region = "us-east-1"
+}
+
+variable "instance_type" {
+  description = "The type of instance to create"
+  default     = "t3.micro"
+}
+
+data "aws_ec2_instance_type" "example" {
+  instance_type = var.instance_type
+}
+
+
+resource "aws_instance" "example" {
+  ami           = "ami-0c230065b91270bc6"
+  instance_type = var.instance_type
+
+  lifecycle {
+    precondition {
+      condition     = data.aws_ec2_instance_type.example.free_tier_eligible
+      error_message = "Not an eligible for free tier"
+    }
+    postcondition {
+      condition     = self.public_ip == ""
+      error_message = "public ip is not available"
+    }
+  }
+}

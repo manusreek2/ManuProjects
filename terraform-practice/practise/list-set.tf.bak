@@ -4,7 +4,7 @@ variable "mylist" {
 }
 
 output "mylist" {
-  value = var.mylist[0]
+  value = var.mylist
 }
 
 
@@ -14,5 +14,5 @@ variable "myset" {
 }
 
 output "myset_output" {
-  value = var.myset[0]
+  value = var.myset
 }

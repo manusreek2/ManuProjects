@@ -1,0 +1,10 @@
+data "http" "example" {
+  url = "https://example.com"
+}
+
+check "website" {
+  assert {
+    condition     = data.http.example.status_code == 404
+    error_message = "Website is not reachable."
+  }
+}

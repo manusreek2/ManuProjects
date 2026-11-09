@@ -1,0 +1,30 @@
+provider "aws" {
+  region = "us-east-1"
+}
+
+variable "iam-user" {
+  type    = set(string)
+  default = ["user1", "user2"]
+}
+resource "aws_iam_user" "iam" {
+  for_each = var.iam-user
+  name     = each.value
+}
+
+variable "mymap" {
+  type = map(string)
+  default = {
+    key1 = "ami-0c230065b91270bc6"
+    key2 = "ami-0d97d7f07b25dd693"
+  }
+}
+
+resource "aws_instance" "example" {
+    for_each = var.mymap
+  ami = each.value
+  instance_type = "t2.micro"
+
+  tags = {
+    Name = each.key
+  }
+}
