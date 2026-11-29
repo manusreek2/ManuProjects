@@ -4,8 +4,8 @@
   tasks:
     - name: install apache httpd
       ansible.builtin.yum:
-      name: httpd
-      state: present
+       name: httpd
+       state: present
     - name: start apache service
       ansible.builtin.service:
         name: httpd
