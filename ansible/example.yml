@@ -1,12 +1,11 @@
 ---
 - hosts: all
-  become: yes
+  become: true
   tasks:
     - name: install apache httpd
       ansible.builtin.yum:
-      name: apache
-        state: present
-        update_cache: yes
+      name: httpd
+      state: present
     - name: start apache service
       ansible.builtin.service:
         name: httpd
@@ -15,7 +14,7 @@
     - name: copy file with owner and permissions
       ansible.builtin.copy:
         src: index.html
-        dest: /var/www/html
+        dest: /var/www/html/index.html
         owner: root
         group: root
         mode: '0644'
