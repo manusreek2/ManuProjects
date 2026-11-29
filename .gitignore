@@ -19,3 +19,4 @@ crash.log
 # Keys
 *.pem
 *.key
+*.zip
