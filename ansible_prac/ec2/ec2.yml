@@ -1,6 +1,10 @@
 ---
 - hosts: localhost
   connection: local
+
+  vars_files:
+  - ../group_vars/all/pass.yml
+  
   roles:
     - ec2_rol
     
