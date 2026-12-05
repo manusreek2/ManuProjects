@@ -11,8 +11,8 @@
     security_group: default
     region: us-east-1
 
-    aws_access_key: "{{ ec2_access_key }}"   # From vault as defined
-    aws_secret_key: "{{ ec2_secret_key }}"   # From vault as defined
+    aws_access_key: "{{ec2_access_key}}"   # From vault as defined
+    aws_secret_key: "{{ec2_secret_key}}"   # From vault as defined
 
     network:
       assign_public_ip: true
