@@ -2,5 +2,5 @@
 - hosts: localhost
   connection: local
   roles:
-    - ec2
+    - ec2_rol
     
