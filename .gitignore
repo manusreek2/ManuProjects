@@ -20,3 +20,5 @@ crash.log
 *.pem
 *.key
 *.zip
+
+*.pass
