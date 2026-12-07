@@ -18,5 +18,5 @@
 
       loop:
         - "ami-03131b864b200af53"
+        - "ami-03131b864b200af53"
         - "ami-0389f259f4c545f2e"
-        - "ami-09bbde86093fefc05"
