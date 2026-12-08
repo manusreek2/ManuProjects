@@ -14,14 +14,14 @@
      ignore_errors: true 
    - name: verify jenkins is present
      ansible.builtin.command: jenkins --version
-     register: output
+     register: jenkins_output
      ansible.builtin.debug:
-       var: output
+       var: jenkins_output
      ignore_errors: true
 
    - name: Verify if docker is installed
      ansible.builtin.command: docker --version
-     register: output
+     register: docker_output
      ansible.builtin.debug:
-       var: output
+       var: docker_output
      ignore_errors: true
