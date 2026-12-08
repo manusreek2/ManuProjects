@@ -1,0 +1,13 @@
+---
+- hosts: all
+  become: true
+  gather_facts: false
+
+  tasks:
+   - name: Make sure the packages openssh and openssl are up to date
+     ansible.builtin.yum:
+       name: "{{ item }}"
+       state: latest
+     loop:
+        - openssh
+        - openssl
