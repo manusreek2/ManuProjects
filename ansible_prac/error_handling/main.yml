@@ -20,7 +20,7 @@
 
    - name: install docker if not present
      ansible.builtin.yum:
-       name: docker.io
+       name: docker
        state: present
      when:
       docker_output.failed
