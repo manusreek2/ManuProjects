@@ -11,7 +11,10 @@
      loop:
         - openssh
         - openssl
-     ignore_errors: true
+   
+   - name: verify jenkins is present
+     ansible.builtin.command: jenkins --version
+    
    - name: Verify if docker is installed
      ansible.builtin.command: docker --version
       
