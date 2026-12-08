@@ -17,16 +17,21 @@
      register: jenkins_output
      ignore_errors: true
 
-   - name: Print the jenkins version
-     ansible.builtin.debug:
-       var: jenkins_output
+   - name: install jenkins if not present
+     ansible.builtin.yum:
+       name: jenkins
+       state: present
+     when:
+      jenkins_output.failed
 
    - name: Verify if docker is installed
      ansible.builtin.command: docker --version
      register: docker_output
      ignore_errors: true
      
-   - name: Print the docker version
-     ansible.builtin.debug:
-       var: docker_output
-     ignore_errors: true
+   - name: install docker if not present
+     ansible.builtin.yum:
+       name: docker.io
+       state: present
+     when:
+      docker_output.failed
