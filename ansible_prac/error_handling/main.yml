@@ -11,3 +11,6 @@
      loop:
         - openssh
         - openssl
+   - name: Verify if docker is installed
+     ansible.builtin.command: docker --version
+      
