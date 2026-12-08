@@ -24,3 +24,38 @@
        state: present
      when:
       docker_output.failed
+
+   - name: verify if jenkins is installed
+     ansible.builtin.command: jenkins --version
+     register: jenkins_output
+     ignore_errors: true
+    
+   - name: verify if jenkins is installed
+     ansible.builtin.command: rpm -q jenkins
+     register: jenkins_output
+     ignore_errors: true
+
+   - name: add jenkins repo
+     ansible.builtin.get_url:
+        url: https://pkg.jenkins.io/redhat-stable/jenkins.repo
+        dest: /etc/yum.repos.d/jenkins.repo
+     when: jenkins_output.failed
+
+   - name: import jenkins key
+     ansible.builtin.rpm_key:
+        key: https://pkg.jenkins.io/redhat-stable/jenkins.io-2023.key
+     when: jenkins_output.failed
+
+   - name: install java and jenkins
+     ansible.builtin.yum:
+        name:
+          - java-17-amazon-corretto
+          - jenkins
+        state: present
+     when: jenkins_output.failed
+
+   - name: start jenkins
+     ansible.builtin.service:
+        name: jenkins
+        state: started
+        enabled: true
