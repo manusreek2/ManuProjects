@@ -59,3 +59,8 @@
         name: jenkins
         state: started
         enabled: true
+
+   - name: check nginx pod status
+     ansible.builtin.command: kubectl get pod nginx -o jsonpath='{.status.phase}'
+     register: pod
+     failed_when: pod.stdout != "Running"
